@@ -1,0 +1,42 @@
+name: Adena
+description: Blocks a merge when your prompt gets worse.
+author: Made by Joseph
+branding:
+  icon: shield
+  color: orange
+inputs:
+  dataset_path:
+    description: Path to the golden dataset (JSON).
+    required: true
+  prompt_path:
+    description: Path to the prompt template.
+    required: true
+  pass_threshold:
+    description: Lowest pass rate that still passes, from 0.0 to 1.0.
+    default: '0.85'
+  api_key:
+    description: API key for the model provider. Pass it from GitHub Secrets.
+    required: true
+  model:
+    description: Model to test. Names starting with claude- use Anthropic, gemini- use Google, anything else uses OpenAI. Use "mock" to replay the replies in the dataset for free.
+    default: gpt-6-luna
+  resend_api_key:
+    description: Resend API key. With notify_email, sends an email summary.
+    required: false
+  notify_email:
+    description: Address that receives the email summary.
+    required: false
+  notify_from:
+    description: Sender of the email summary. The default only delivers to the owner of the Resend account, so use an address on your verified domain for anyone else.
+    default: Adena <onboarding@resend.dev>
+  github_token:
+    description: Token used to post the pull request comment. Needs pull-requests write permission.
+    default: ${{ github.token }}
+outputs:
+  pass_rate:
+    description: Share of cases that passed, from 0 to 1.
+  failed_cases:
+    description: Number of cases that failed.
+runs:
+  using: node24
+  main: dist/index.js

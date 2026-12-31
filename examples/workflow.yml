@@ -1,0 +1,25 @@
+# Copy to .github/workflows/eval.yml in the repository that holds your prompt.
+name: Prompt check
+on:
+  pull_request:
+    paths:
+      - 'prompts/**'
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  adena:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: bossgbemi-ship-it/adena@main
+        with:
+          dataset_path: prompts/golden.json
+          prompt_path: prompts/prompt.txt
+          api_key: ${{ secrets.OPENAI_API_KEY }}
+          pass_threshold: '0.85'
+          # Optional email summary:
+          # resend_api_key: ${{ secrets.RESEND_API_KEY }}
+          # notify_email: you@example.com

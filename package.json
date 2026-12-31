@@ -1,0 +1,30 @@
+{
+  "name": "adena",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A GitHub Action that blocks a merge when your prompt gets worse.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:local": "tsx src/local.ts",
+    "build": "tsc --noEmit && esbuild src/index.ts --bundle --platform=node --target=node20 --format=cjs --outfile=dist/index.js --legal-comments=eof && node -e \"require('fs').writeFileSync('dist/package.json', JSON.stringify({type:'commonjs'}) + String.fromCharCode(10))\""
+  },
+  "dependencies": {
+    "@actions/core": "^3.0.1",
+    "@actions/github": "^9.1.1",
+    "resend": "^6.51.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

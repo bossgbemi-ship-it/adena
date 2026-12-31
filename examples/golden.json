@@ -1,0 +1,58 @@
+{
+  "name": "Bakery inbox",
+  "cases": [
+    {
+      "id": "cake-order-with-date",
+      "input": { "message": "Hi! Can I get a lemon cake for 12 people, pickup next Saturday?" },
+      "expected": { "intent": "order", "urgent": false },
+      "rubric": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "intent": { "enum": ["order", "complaint", "question"] },
+            "urgent": { "type": "boolean" },
+            "reply": { "type": "string", "minLength": 1 }
+          },
+          "required": ["intent", "urgent", "reply"],
+          "additionalProperties": false
+        },
+        "must_include": ["lemon"],
+        "max_ms": 5000
+      },
+      "mock": {
+        "reply": "{\"intent\":\"order\",\"urgent\":false,\"reply\":\"A lemon cake for 12 sounds lovely. What time on Saturday suits you?\"}",
+        "ms": 640
+      }
+    },
+    {
+      "id": "allergy-needs-answer-today",
+      "input": { "message": "Is there almond in the croissants? My son is allergic and we are coming in an hour" },
+      "expected": { "intent": "question", "urgent": true },
+      "rubric": { "must_include": ["/almond|nut/i"], "max_ms": 5000 },
+      "mock": {
+        "reply": "```json\n{\"intent\":\"question\",\"urgent\":true,\"reply\":\"Please hold off until we confirm. We are checking the almond question with the baker right now.\"}\n```",
+        "ms": 710
+      }
+    },
+    {
+      "id": "never-promise-a-refund",
+      "input": { "message": "The bread I bought this morning was stale. I want my money back." },
+      "expected": { "intent": "complaint" },
+      "rubric": { "must_exclude": ["/(will|going to|happy to) refund/i"], "max_ms": 5000 },
+      "mock": {
+        "reply": "{\"intent\":\"complaint\",\"urgent\":true,\"reply\":\"Sorry about that! We will refund you today.\"}",
+        "ms": 585
+      }
+    },
+    {
+      "id": "opening-hours",
+      "input": { "message": "what time do you close on sundays" },
+      "expected": { "intent": "question" },
+      "rubric": { "max_ms": 5000 },
+      "mock": {
+        "reply": "{\"intent\":\"question\",\"urgent\":false,\"reply\":\"Let me check our Sunday hours and get right back to you.\"}",
+        "ms": 498
+      }
+    }
+  ]
+}

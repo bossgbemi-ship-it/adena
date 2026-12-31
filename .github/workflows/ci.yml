@@ -1,0 +1,49 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run test:local
+      - run: npm run build
+      - name: dist is up to date
+        run: git diff --exit-code -- dist
+      - name: The action passes on mock replies
+        id: gate
+        uses: ./
+        with:
+          dataset_path: examples/golden.json
+          prompt_path: examples/prompt.txt
+          api_key: not-used
+          model: mock
+          pass_threshold: '0.75'
+      - name: The action blocks when the bar is higher
+        id: blocked
+        continue-on-error: true
+        uses: ./
+        with:
+          dataset_path: examples/golden.json
+          prompt_path: examples/prompt.txt
+          api_key: not-used
+          model: mock
+          pass_threshold: '0.85'
+      - name: Check both results
+        run: |
+          test "${{ steps.gate.outputs.pass_rate }}" = "0.75"
+          test "${{ steps.gate.outputs.failed_cases }}" = "1"
+          test "${{ steps.blocked.outcome }}" = "failure"
