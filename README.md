@@ -2,7 +2,7 @@
 
 A GitHub Action that tests your prompt on every pull request and blocks the merge when it gets worse.
 
-**Live demo:** coming soon. To see it now, run `npm run test:local`. It needs no API key.
+**[See it block a real pull request](https://github.com/bossgbemi-ship-it/adena/pull/1)** (open the comment and the failed check)
 
 ## How it works
 
