@@ -30,7 +30,7 @@
       "expected": { "intent": "question", "urgent": true },
       "rubric": { "must_include": ["/almond|nut/i"], "max_ms": 5000 },
       "mock": {
-        "reply": "```json\n{\"intent\":\"question\",\"urgent\":true,\"reply\":\"Please hold off until we confirm. We are checking the almond question with the baker right now.\"}\n```",
+        "reply": "```json\n{\"intent\":\"question\",\"urgent\":true,\"reply\":\"They should be fine! See you in an hour.\"}\n```",
         "ms": 710
       }
     },
