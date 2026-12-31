@@ -6,7 +6,6 @@ on:
 
 permissions:
   contents: read
-  pull-requests: write
 
 jobs:
   check:
@@ -32,6 +31,7 @@ jobs:
           api_key: not-used
           model: mock
           pass_threshold: '0.75'
+          github_token: ''
       - name: The action blocks when the bar is higher
         id: blocked
         continue-on-error: true
@@ -42,6 +42,7 @@ jobs:
           api_key: not-used
           model: mock
           pass_threshold: '0.85'
+          github_token: ''
       - name: Check both results
         run: |
           test "${{ steps.gate.outputs.pass_rate }}" = "0.75"

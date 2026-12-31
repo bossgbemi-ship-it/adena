@@ -1,0 +1,23 @@
+# Adena guarding its own example prompt. Recorded replies, so it costs nothing.
+name: Prompt check
+on:
+  pull_request:
+    paths:
+      - 'examples/**'
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  adena:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./
+        with:
+          dataset_path: examples/golden.json
+          prompt_path: examples/prompt.txt
+          api_key: not-used
+          model: mock
+          pass_threshold: '0.75'
